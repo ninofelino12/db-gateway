@@ -55,7 +55,7 @@ func New(ctx context.Context, cfg config.Config, logger *slog.Logger) (*Gateway,
 			logger.Info("RTDB client siap", "database_url", cfg.FirebaseDatabaseURL)
 		}
 
-		if cfg.FirebaseProjectID != "" || cfg.GoogleCredentialsFile != "" {
+		if cfg.FirebaseProjectID != "" {
 			fsClient, err := app.Firestore(ctx)
 			if err != nil {
 				return nil, fmt.Errorf("firebase.Firestore: %w", err)
